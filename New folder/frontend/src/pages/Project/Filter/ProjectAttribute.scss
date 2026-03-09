@@ -1,0 +1,31 @@
+.containerProjectAttribute {
+  display: flex;
+  gap: 32px;
+  .boxProjectAttribute {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    // position: relative;
+
+    .itemDropdown {
+      padding: 7px 16px;
+      min-width: 110px;
+      cursor: pointer;
+      border-bottom: 1.5px solid #d6d8e7;
+      &:hover {
+        background-color: var(--main-line);
+      }
+      &:hover:first-child {
+        border-top-right-radius: var(--radius-rounded-xl);
+        border-top-left-radius: var(--radius-rounded-xl);
+      }
+      &:hover:last-child {
+        border-bottom-right-radius: var(--radius-rounded-xl);
+        border-bottom-left-radius: var(--radius-rounded-xl);
+      }
+    }
+    .itemDropdown:last-child {
+      border: 0px;
+    }
+  }
+}

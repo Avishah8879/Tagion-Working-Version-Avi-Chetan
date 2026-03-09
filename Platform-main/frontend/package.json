@@ -1,0 +1,117 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "/ui",
+  "dependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@craco/craco": "^5.9.0",
+    "@editorjs/editorjs": "^2.30.2",
+    "@paypal/react-paypal-js": "^8.5.0",
+    "@popperjs/core": "^2.11.8",
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "@stripe/react-stripe-js": "^2.8.0",
+    "@stripe/stripe-js": "^4.5.0",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@tinymce/tinymce-react": "^4.3.2",
+    "@types/jest": "^27.5.2",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^16.18.104",
+    "@types/react": "^18.3.3",
+    "@types/react-date-range": "^1.4.9",
+    "@types/react-dom": "^18.3.0",
+    "@web3auth/base": "^9.5.1",
+    "@web3auth/default-solana-adapter": "^9.5.1",
+    "@web3auth/modal": "^9.5.1",
+    "@web3auth/modal-react-hooks": "^9.5.1",
+    "@web3auth/solana-provider": "^9.5.1",
+    "@wojtekmaj/react-daterange-picker": "^6.0.0",
+    "@xyflow/react": "^12.0.4",
+    "ajv": "8.12.0",
+    "bn.js": "^5.2.1",
+    "centrifuge": "^5.2.2",
+    "craco-alias": "^3.0.1",
+    "cross-env": "^7.0.3",
+    "date-fns": "^3.6.0",
+    "dayjs": "^1.11.12",
+    "editorjs-drag-drop": "^1.1.14",
+    "json-edit-react": "^1.15.4",
+    "jsonwebtoken": "^9.0.2",
+    "lightweight-charts": "^4.2.0",
+    "mqtt": "^5.9.0",
+    "npm-watch": "^0.11.0",
+    "qrcode.react": "^4.2.0",
+    "rc-slider": "^10.6.2",
+    "react": "^18.3.1",
+    "react-code-blocks": "^0.1.6",
+    "react-csv": "^2.2.2",
+    "react-date-range": "^2.0.1",
+    "react-dev-utils": "^12.0.1",
+    "react-dom": "^18.3.1",
+    "react-notion-x": "6.16.0",
+    "react-player": "^2.16.0",
+    "react-popper": "^2.3.0",
+    "react-router-dom": "^6.25.1",
+    "react-scripts": "^5.0.1",
+    "react-toastify": "^10.0.5",
+    "react-tooltip": "^5.27.1",
+    "sass": "^1.77.8",
+    "typescript": "^4.9.5",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "cross-env BROWSER=none craco start",
+    "winstart": "set BROWSER=none && craco start",
+    "build": "cross-env GENERATE_SOURCEMAP=false craco build",
+    "test": "craco test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "watch": {
+    "build": {
+      "patterns": [
+        "src/",
+        "public/"
+      ],
+      "ignore": [
+        "build",
+        "node_modules"
+      ],
+      "extensions": "*",
+      "quiet": false
+    }
+  },
+  "devDependencies": {
+    "@types/react-csv": "^1.1.10",
+    "assert": "^2.1.0",
+    "buffer": "^6.0.3",
+    "crypto-browserify": "^3.12.0",
+    "empty-module": "^0.0.2",
+    "https-browserify": "^1.0.0",
+    "os-browserify": "^0.3.0",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "url": "^0.11.3",
+    "zlib-browserify": "^0.0.3"
+  }
+}

@@ -1,0 +1,26 @@
+.env
+package-lock.json
+yarn.lock
+.idea/
+node_modules/
+__pycache__/
+aixblock_labeltool/core/static_build/
+aixblock_labeltool/core/version_.py
+aixblock_labeltool/frontend/dist/react-app
+venv/
+*venv/
+**/venv
+.DS_Store
+# deploy/eclipse-mosquitto/config/mosquitto.conf
+**/data/dataset
+aixblock_labeltool.egg-info/
+README.md
+.vscode
+aixblock_labeltool/frontend/dist
+aixblock_tools.egg-info/
+frontend/bun.lockb
+general-editor/package-lock.json
+react-image-annotate/package-lock.json
+general-editor/package-lock.json
+general-editor/package-lock.json
+react-image-annotate/package-lock.json

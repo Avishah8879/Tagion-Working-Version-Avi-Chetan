@@ -1,0 +1,30 @@
+.c-empty-content {
+  width: 100%;
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 16px;
+  }
+
+  &__image {
+    margin-bottom: 64px;
+    width: 100%;
+
+    svg {
+      height: auto;
+      max-width: 320px;
+      width: 80%;
+    }
+  }
+
+  &__text {
+    color: var(--main-title);
+    font-weight: var(--font-medium);
+    font-size: var(--text-2xl);
+    margin-bottom: 25px;
+  }
+}

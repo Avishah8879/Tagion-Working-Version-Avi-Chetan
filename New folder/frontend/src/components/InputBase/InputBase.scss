@@ -1,0 +1,190 @@
+.c-input-base {
+  &__label {
+    span {
+      font-size: var(--text-xs);
+      font-weight: var(--font-medium);
+      line-height: var(--leading-4);
+      color: var(--main-label);
+      display: flex;
+      padding: 0px 0px 4px 4px;
+      align-items: center;
+      gap: 4px;
+      align-self: stretch;
+    }
+    span.required {
+      color: var(--color-alert-danger);
+    }
+  }
+
+  &__field {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+    &.disabled {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+  }
+
+  &__control {
+    position: relative;
+
+    // Hiden arrow input number
+    // Chrome, Safari, Edge, Opera
+    textarea::-webkit-outer-spin-button,
+    textarea::-webkit-inner-spin-button,
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    // Firefox
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    textarea,
+    input,
+    select {
+      min-width: 100%;
+      padding: 8px 40px 8px 12px;
+      border-radius: var(--radius-rounded-lg);
+      border: 1px solid var(--main-line);
+      background-color: var(--main-bg);
+      width: 100%;
+      box-sizing: border-box;
+      font-size: var(--text-sm);
+      line-height: var(--leading-5);
+      letter-spacing: 0.75px;
+      color: rgba($color: #000000, $alpha: 0.9);
+      &.select {
+        padding: 9px 40px 9px 12px;
+      }
+
+      &::-ms-input-placeholder,
+      /* Edge 12-18 */
+      &::placeholder {
+        font-size: var(--text-sm);
+        font-weight: var(--font-medium);
+        line-height: var(--leading-6);
+        color: #d4d4da;
+      }
+
+      &:active,
+      &:focus {
+        outline: none;
+        background: var(--main-bg);
+        &::placeholder {
+          color: #111;
+        }
+      }
+    }
+  }
+
+  &__action {
+    width: 12px;
+    height: 12px;
+    position: absolute;
+    top: auto;
+    bottom: 50%;
+    right: 24px;
+    transform: translate(0, 50%);
+
+    button {
+      border: none;
+      background: transparent;
+      width: 100%;
+      height: 100%;
+      color: #a0a3bd;
+      cursor: pointer;
+    }
+
+    button,
+    svg {
+      position: absolute;
+      top: auto;
+      bottom: 50%;
+      left: auto;
+      right: 50%;
+      transform: translate(50%, 50%);
+    }
+  }
+
+  &__right {
+    width: 12px;
+    height: 12px;
+    position: absolute;
+    top: auto;
+    bottom: 50%;
+    right: 12px;
+  }
+
+  // Status
+
+  &--success {
+    .c-input-base__control {
+      input {
+        border-color: var(--color-alert-success);
+        background-color: #f3fdfa;
+
+        &:active,
+        &:focus,
+        &:hover {
+          border-color: var(--color-alert-success);
+          background-color: #f3fdfa;
+          outline: unset;
+        }
+      }
+    }
+
+    .c-action {
+      button {
+        color: var(--color-alert-success);
+      }
+    }
+  }
+
+  &--error {
+    .c-input-base__control {
+      input {
+        border-color: var(--color-alert-danger);
+        background-color: #fff2f7;
+
+        &:active,
+        &:focus,
+        &:hover {
+          border-color: var(--color-alert-danger);
+          background-color: #fff2f7;
+          outline: unset;
+        }
+      }
+    }
+
+    .c-input-base__action {
+      button {
+        color: var(--color-alert-danger);
+      }
+    }
+  }
+
+  // Message
+  &__error,
+  &__success {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: var(--leading-6);
+    letter-spacing: 0.75px;
+    text-transform: capitalize;
+    margin: 8px 0 0;
+  }
+
+  &__error {
+    color: var(--color-alert-danger);
+  }
+
+  &__success {
+    color: var(--color-alert-success);
+  }
+}

@@ -1,0 +1,126 @@
+version: "3.3"
+
+services:
+
+  nginx:
+    container_name: ${AXB_NAME}_nginx
+    build: .
+    image: ${AIXBLOCK_IMAGE_NAME}:${AIXBLOCK_IMAGE_VERSION}
+    restart: always
+    ports:
+      - ${AXB_PUBLIC_PORT}
+      - ${AXB_PUBLIC_SSL_PORT}
+    depends_on:
+      - app
+    environment:
+      - AIXBLOCK_LABELTOOL_HOST=${AXB_HOST}
+      # Optional: Specify SSL termination certificate & key
+      # Just drop your cert.pem and cert.key into folder 'deploy/nginx/certs'
+      # - NGINX_SSL_CERT=/certs/cert.pem
+      # - NGINX_SSL_CERT_KEY=/certs/cert.key
+    volumes:
+      # - ${PWD}/deploy/nginx/certs:/certs:ro
+      - ${PWD}/deploy/nginx/logs:/var/log/nginx
+      - ${AXB_DATA}:/aixblock/data
+      - ${PWD}/deploy/nginx/default.conf:/etc/nginx/nginx.conf
+    command: nginx
+
+  app:
+    container_name: ${AXB_NAME}_app
+    stdin_open: true
+    tty: true
+    build: .
+    image: ${AIXBLOCK_IMAGE_NAME}:${AIXBLOCK_IMAGE_VERSION}
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - DJANGO_DB=default
+      - POSTGRES_NAME=${POSTGRES_NAME}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - HOST=${AXB_HOST:-}
+      - API_KEY=fb5b650c7b92ddb5150b7965b58ba3854c87d94b
+      - JSON_LOG=1
+      - IN_DOCKER=True
+      - BASE_DATA_DIR=/aixblock/data
+      - LOG_LEVEL=${AXB_LOG_LEVEL}
+      - MQTT_SERVER=${MQTT_SERVER}
+      - MQTT_INTERNAL_SERVER=${MQTT_INTERNAL_SERVER}
+      - MQTT_PORT=${MQTT_PORT}
+      - MQTT_PORT_TLS=${MQTT_PORT_TLS}
+      - MQTT_INTERNAL_SERVER=${AXB_NAME}_mosquitto
+      #SESSION_REDIS
+      - SESSION_REDIS_HOST=${SESSION_REDIS_HOST}
+      - SESSION_REDIS_PORT=${SESSION_REDIS_PORT}
+      - SESSION_REDIS_DB=${SESSION_REDIS_DB}
+      - SESSION_REDIS_PASSWORD=${SESSION_REDIS_PASSWORD}
+      - SESSION_REDIS_USER=${SESSION_REDIS_USER}
+      - SESSION_REDIS_PREFIX=${SESSION_REDIS_PREFIX}
+      - SESSION_REDIS_SOCKET_TIMEOUT=${SESSION_REDIS_SOCKET_TIMEOUT}
+      - SESSION_REDIS_TLS=${SESSION_REDIS_TLS}
+      #
+      - SHARED_SECRET_KEY=${SHARED_SECRET_KEY}
+      #GOOGLE_OAUTH2
+      - GOOGLE_OAUTH2_CLIENT_ID=${GOOGLE_OAUTH2_CLIENT_ID}
+      - GOOGLE_OAUTH2_CLIENT_SECRET=${GOOGLE_OAUTH2_CLIENT_SECRET}
+      - GOOGLE_OAUTH2_PROJECT_ID=${GOOGLE_OAUTH2_PROJECT_ID}
+      #OAUTH SERVER
+      - OAUTH_CLIENT_ID=${OAUTH_CLIENT_ID}
+      - OAUTH_CLIENT_SECRET=${OAUTH_CLIENT_SECRET}
+      - OAUTH_TOKEN_URL=${OAUTH_TOKEN_URL}
+      - OAUTH_AUTHORIZE_URL=${OAUTH_AUTHORIZE_URL}
+      - OAUTH_API_BASE_URL=${OAUTH_API_BASE_URL}
+      - OAUTH_REDIRECT_URL=${OAUTH_REDIRECT_URL}
+      #NOTEBOOK
+      - NOTEBOOK_URL=${NOTEBOOK_URL}
+      - NOTEBOOK_TOKEN=${NOTEBOOK_TOKEN}
+      #NOTION
+      - MINIO_API_URL=${MINIO_API_URL}
+      - MINIO_USER=${MINIO_USER}
+      - MINIO_PASSWORD=${MINIO_PASSWORD}
+      - ASSETS_CDN=${ASSETS_CDN}
+    volumes:
+      - ${AXB_DATA}:/aixblock/data
+    command: aixblock-uwsgi
+  
+  redis:
+    container_name: ${AXB_NAME}_redis
+    hostname: redis
+    image: redis:alpine
+    restart: always
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ${PWD}/deploy/redis:/usr/local/etc/redis
+      - ${PWD}/deploy/redis/db:/var/lib/redis
+  postgres:
+    container_name: ${AXB_NAME}_postgres
+    image: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-@9^xwWA}
+      PGDATA: /data/postgres
+    volumes:
+       - ${PWD}/eploy/pqsql:/data/postgres
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+  # mosquitto:
+  #   image: eclipse-mosquitto:latest
+  #   container_name: ${AXB_NAME}_mosquitto
+  #   restart: always
+  #   volumes:
+  #     - ${PWD}/deploy/eclipse-mosquitto/config:/mosquitto/config:ro
+  #     - ${PWD}/deploy/eclipse-mosquitto/log:/mosquitto/log
+  #     - ${PWD}/deploy/eclipse-mosquitto/data:/mosquitto/data
+  #     - ${LETSENCRYPT_PATH}:/mosquitto/certs
+  #   ports:
+  #     - "${MQTT_PORT_TCP}:1883"
+  #     - "${MQTT_PORT_TLS}:9002"
+  #     - "${MQTT_PORT}:9003"
+
+volumes:
+  static: {}

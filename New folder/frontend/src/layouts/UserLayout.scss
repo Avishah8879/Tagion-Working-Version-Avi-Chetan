@@ -1,0 +1,54 @@
+// Main layout
+
+.layout-user {
+    &__split {
+      margin-top: 69px;
+      &.close {
+        .layout-user__sidebar {
+          border-right: unset;
+        }
+        .layout-user__content {
+          border-left: unset;
+        }
+      }
+    }
+  
+    &__sidebar,
+    &__content {
+      position: fixed;
+      transition: all 0.1s ease-out;
+      background: var(--main-bg);
+      top: 12px;
+      bottom: 12px;
+    }
+  
+    &__sidebar {
+      left: 12px;
+      padding: 95px 0 0;
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+      border: 1px solid var(--main-line);
+    }
+  
+    &__content {
+      right: 12px;
+      padding: 67px 0 0;
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+      border: 1px solid var(--main-line);
+      margin-top: 3px;
+      
+      &.scrollbar {
+        overflow: hidden scroll;
+      }
+  
+      &.close {
+        border-left: unset;
+      }
+      &.full {
+        left: 12px;
+        border-bottom-left-radius: 12px;
+        border-top-left-radius: 12px;
+      }
+    }
+  }

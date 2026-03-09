@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-02-12T11:26:19Z",
+  "action_result": {
+    "processed_items": 13,
+    "detail": "Retrieved 13 predictions"
+  },
+  "duration_seconds": 70.63,
+  "project_before": {
+    "task_number": 13,
+    "num_tasks_with_annotations": 7,
+    "total_annotations_number": 66,
+    "total_predictions_number": 0
+  },
+  "project_after": {
+    "task_number": 13,
+    "num_tasks_with_annotations": 7,
+    "total_annotations_number": 87,
+    "total_predictions_number": 0
+  },
+  "project_delta": {
+    "tasks": 0,
+    "tasks_with_annotations": 0,
+    "total_annotations": 21,
+    "total_predictions": 0
+  },
+  "changed_tasks": [
+    {"task_id": 1, "annotations_before": 12, "annotations_after": 15, "delta": 3},
+    {"task_id": 2, "annotations_before": 9, "annotations_after": 12, "delta": 3},
+    {"task_id": 3, "annotations_before": 9, "annotations_after": 12, "delta": 3},
+    {"task_id": 4, "annotations_before": 9, "annotations_after": 12, "delta": 3},
+    {"task_id": 5, "annotations_before": 9, "annotations_after": 12, "delta": 3},
+    {"task_id": 6, "annotations_before": 9, "annotations_after": 12, "delta": 3},
+    {"task_id": 7, "annotations_before": 9, "annotations_after": 12, "delta": 3}
+  ]
+}

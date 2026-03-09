@@ -1,0 +1,14 @@
+[
+  {
+    "data": {
+      "image": "https://ultralytics.com/images/bus.jpg"
+    },
+    "external_id": "quick-demo-001"
+  },
+  {
+    "data": {
+      "image": "https://ultralytics.com/images/zidane.jpg"
+    },
+    "external_id": "quick-demo-002"
+  }
+]

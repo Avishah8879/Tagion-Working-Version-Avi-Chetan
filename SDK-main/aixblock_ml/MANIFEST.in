@@ -1,0 +1,2 @@
+recursive-include aixblock_ml/huggingface_configs *
+recursive-include aixblock_ml/default_configs *

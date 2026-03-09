@@ -1,0 +1,178 @@
+// plugin: HTTP Request, Docker, Docker Pipeline, file parameter
+
+
+def gv
+def NEW_VERSION
+def ENV
+pipeline { 
+    agent {
+        label 'jenkins-linux'
+    } 
+    environment {
+        DOCKERHUB_CREDENTIALS = credentials('jenkins-platform-wowai')
+        GITHUB_CREDENTIALS = credentials('phutqwow')
+        AIXBLOCK_CREDENTIALS = credentials('aixblock-jenkins-key')
+        BRANCH_NAME = "${GIT_BRANCH.split("/")[1]}"
+        PROD_URL = "https://app.aixblock.io"
+        STG_URL = "https://stag.aixblock.io"
+        DEV_URL = "https://dev.aixblock.io"
+    }
+    stages { 
+        
+        stage('Login'){
+            steps {
+                sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
+
+            }
+        }
+
+        stage('build') {
+            steps {
+                // echo 'Hello World'
+                echo 'Pulling...' + env.GIT_BRANCH
+                echo 'Pulling...' + env.BRANCH_NAME
+                echo 'Pulling...' + BRANCH_NAME
+
+                script {
+                    def tag_key
+                    def tag
+
+                    // Điều chỉnh giá trị tag_key dựa trên nhánh
+                    tag_key = '_dev'
+                    if (env.BRANCH_NAME == 'development_v2' || env.BRANCH_NAME == 'development') {
+                        tag_key = '_dev'
+                    }
+                    if (env.BRANCH_NAME == 'staging') {
+                        tag_key = '_stg'
+                    }
+                    if (env.BRANCH_NAME == 'production') {
+                        tag_key = '_prod'
+                    }
+                    echo "tag_key: ${tag_key}"
+
+                    // Lấy tag có số lớn nhất chứa chuỗi 'dev'
+                    tag = sh(script: "git tag | grep '${tag_key}' | sort -rV | head -n 1", returnStdout: true).trim()
+
+                    if (!tag) {
+                        echo "No tag found for ${tag_key}. Setting default version."
+                        tag = "0.0.0" // Hoặc một giá trị mặc định khác
+                    }
+
+                    echo "Tag: ${tag}"
+                    def tag_num = tag.replaceAll(tag_key, '').replaceAll("\\.", '')
+                    def incremented_tag_num = tag_num.toInteger() + 1
+                    def new_tag_parts = incremented_tag_num.toString().split('').join('.')
+                    echo "new_tag_parts: ${new_tag_parts}"
+
+                    NEW_VERSION = "${new_tag_parts}${tag_key}"
+                    ENV = "${tag_key.replaceAll('_','')}"
+                    echo "new_tag: ${NEW_VERSION}"
+
+                    // Xây dựng Docker image với tag mới
+                    sh "DOCKER_BUILDKIT=1 docker build -t aixblock/platform:${NEW_VERSION} ."
+                }
+            }
+        }
+        
+
+        stage("Push"){ 
+            steps{
+                script { 
+                    echo "Using NEW_TAG: ${NEW_VERSION}"
+                    sh "docker push aixblock/platform:${NEW_VERSION}"
+                    if (env.BRANCH_NAME == 'development') {
+                        // sh "docker tag aixblock/platform:${NEW_VERSION} aixblock/platform:latest"
+                       // sh "docker push aixblock/platform:latest"
+                    }
+                    if (env.BRANCH_NAME == 'development_v2') {
+                        sh "docker tag aixblock/platform:${NEW_VERSION} aixblock/platform:latest"
+                        sh "docker push aixblock/platform:latest"
+                    }
+                    if (env.BRANCH_NAME == 'production') {
+                        sh "docker tag aixblock/platform:${NEW_VERSION} aixblock/platform:latest"
+                        sh "docker push aixblock/platform:latest"
+                    }
+                    sh "docker system prune --all --force"
+                    // if (env.BRANCH_NAME == 'staging') {
+                      
+                    // }
+                   
+                }
+            }
+        }
+
+        stage("Git Push") {
+            steps {
+                script {
+                    echo "Using NEW_TAG: ${NEW_VERSION}"
+                    withCredentials([usernamePassword(credentialsId: 'phutqwow', usernameVariable: 'GITHUB_USERNAME', passwordVariable: 'GITHUB_PASSWORD')]) {
+                        sh "git config --global credential.helper store" // This line might not be necessary, depending on your Jenkins setup
+                        sh "git config --global user.email 'phu@wow-ai.com'"
+                        sh "git config --global user.name 'phutqwow'"
+                        sh "git tag ${NEW_VERSION}"
+                        sh "git push origin ${NEW_VERSION}"
+                        // Get the list of images except the one just built and remove them
+                        // script {
+                        //     def images_to_remove = sh(script: "docker images --format '{{.Repository}}:{{.Tag}}' | grep -v 'aixblock/platform:${NEW_VERSION}'", returnStdout: true).trim()
+                        //     if (images_to_remove) {
+                        //         sh "echo '${images_to_remove}' | xargs docker rmi"
+                        //     } else {
+                        //         echo "No images to remove"
+                        //     }
+                        // }
+                    }
+                }
+            }
+        }
+
+        // stage ("Update version to Aixblock ") {
+        //     steps {
+        //         script {
+        //             try {
+        //                 def url_req = env.BRANCH_NAME == 'production' ? env.PROD_URL : env.BRANCH_NAME == 'staging' ? env.STG_URL: env.DEV_URL
+        //                 echo "AIXBLOCK_CREDENTIALS: ${AIXBLOCK_CREDENTIALS}"
+        //                 def apiUrl = "${url_req}/api/settings/installation-service/update-version"
+        //                 def requestBody ="""
+        //                 {
+        //                     "key": "${AIXBLOCK_CREDENTIALS}",
+        //                     "version": "${NEW_VERSION}",
+        //                     "image": "aixblock/platform",
+        //                     "environment": "${ENV}"
+        //                 }
+        //                 """
+        //                 echo requestBody
+
+        //                 def response = httpRequest(
+        //                     contentType: 'APPLICATION_JSON',
+        //                     httpMode: 'PATCH',
+        //                     requestBody: requestBody,
+        //                     url: apiUrl
+        //                 )
+
+        //                 if (response.status == 200) {
+        //                     echo "Update version to Aixblock successful."
+        //                 } else {
+        //                     echo "Failed to update version to Aixblock: ${response.status} - ${response.content}"
+        //                 }
+        //             } catch (Exception e) {
+        //                 echo "An error occurred: ${e.message}"
+        //             }
+        //         }
+        //     }
+        
+        // }
+    }
+
+    // post {
+    //     success {
+    //     sh "echo 'Send mail on success'"
+    //     mail to:"devoangkien@gmail.com", subject:"SUCCESS: ${currentBuild.fullDisplayName}", body: "Yay, we passed. *${currentBuild.currentResult}:* Job ${env.JOB_NAME} build ${env.BUILD_NUMBER}\n More info at: ${env.BUILD_URL}"
+    //     }
+    //     failure {
+    //         step([$class: 'Mailer',
+    //             notifyEveryUnstableBuild: true,
+    //             recipients: "devoangkien@gmail.com",
+    //             sendToIndividuals: true])
+    //     }
+    // } 
+}

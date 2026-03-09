@@ -1,0 +1,35 @@
+transformers==4.38.0
+accelerate==0.28.0
+prometheus-client
+aixblock-ml
+aixblock-sdk
+aixblock-tools
+tensorboardX==1.9
+gradio==3.50
+redis
+rq
+flask>=2.2
+flask-cors
+Werkzeug>=2.0
+gunicorn>=20.0
+colorama
+lxml
+appdirs
+gitpython
+centrifuge-python
+opencv-python>=4.1.1
+numpy
+grafana-api
+diffusers==0.30.3
+# gradio~=4.5.0
+# omegaconf~=2.3.0
+# torch~=2.1.0
+# torchaudio~=2.1.0
+fairseq2~=0.2.0
+simuleval
+gitpython
+ipython
+scipy
+flask_swagger_ui
+# gradio_log
+# tf-keras

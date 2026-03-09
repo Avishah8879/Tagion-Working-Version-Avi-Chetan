@@ -1,0 +1,37 @@
+@import "variables";
+
+html,
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--color-base-black);
+  font-style: normal;
+  line-height: var(--leading-base);
+}
+
+input,
+button,
+select,
+label {
+  font-family: inherit;
+}
+
+.text-link {
+  color: var(--button-normal);
+}
+
+p {
+  margin: 0;
+}
+
+input,
+button,
+select,
+label {
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+  padding: 0;
+}

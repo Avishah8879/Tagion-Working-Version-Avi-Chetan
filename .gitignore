@@ -1,0 +1,67 @@
+# Python virtual environments
+.venv*/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+*.egg
+.eggs/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Logs
+*.log
+*.stderr.log
+*.stdout.log
+
+# Build artifacts (will be regenerated)
+Platform-main/frontend/build/
+
+# Database
+*.sqlite3
+db.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
+.idea/
+
+# Backup
+backup_code.zip
+create_backup.ps1
+
+# Django
+staticfiles/
+media/
+*.pid
+
+# Secrets
+.env
+.env.*
+local_settings.py
+
+# ML model weights (large files)
+*.pt
+*.pth
+*.bin
+*.onnx
+*.h5
+*.pkl
+*.weights
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,6 @@
+aixblock-core/aixblock_core/__pycache__
+aixblock-core/dist
+aixblock-core/build
+aixblock-core/aixblock_core.egg-info
+.DS_Store
+static_build

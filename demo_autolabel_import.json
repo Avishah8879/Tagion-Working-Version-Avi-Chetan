@@ -1,0 +1,38 @@
+[
+  {
+    "data": {
+      "image": "https://ultralytics.com/images/bus.jpg"
+    },
+    "external_id": "demo-001"
+  },
+  {
+    "data": {
+      "image": "https://ultralytics.com/images/zidane.jpg"
+    },
+    "external_id": "demo-002"
+  },
+  {
+    "data": {
+      "image": "https://images.cocodataset.org/val2017/000000039769.jpg"
+    },
+    "external_id": "demo-003"
+  },
+  {
+    "data": {
+      "image": "https://images.cocodataset.org/val2017/000000000139.jpg"
+    },
+    "external_id": "demo-004"
+  },
+  {
+    "data": {
+      "image": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/dog.jpg"
+    },
+    "external_id": "demo-005"
+  },
+  {
+    "data": {
+      "image": "https://raw.githubusercontent.com/opencv/opencv/master/samples/data/messi5.jpg"
+    },
+    "external_id": "demo-006"
+  }
+]

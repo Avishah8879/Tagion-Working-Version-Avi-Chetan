@@ -1,0 +1,36 @@
+.container--asset-label {
+  display: flex;
+  height: 70px;
+  min-width: 161px;
+  padding: var(--padding-p-6) 32px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1 0 0;
+  border-radius: var(--radius-rounded-xl);
+  .container--asset-label__name {
+    color: var(--Grayscale-Off-white, #fcfcfc);
+    font-size: var(--text-sm);
+    font-style: normal;
+    font-weight: var(--font-medium);
+    line-height: var(--leading-6);
+  }
+  .container--asset-label__value {
+    color: var(--Grayscale-Off-white, #fcfcfc);
+    font-size: 28px;
+    font-style: normal;
+    font-weight: var(--font-bold);
+    line-height: var(--leading-base);
+    letter-spacing: -0.28px;
+  }
+}
+.blue {
+  background: var(--button-normal);
+}
+.pink {
+  background: var(--color-base-pink);
+}
+.purple {
+  background: var(--color-base-Purple);
+}
